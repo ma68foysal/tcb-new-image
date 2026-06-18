@@ -1,0 +1,691 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "content_width": "80ch"
+      }
+    },
+    "slideshow_ipcQzX": {
+      "type": "slideshow",
+      "blocks": {
+        "image_RN6Y9H": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Congo_hero_img_-_desktop.jpg",
+            "mobile_image": "shopify://shop_images/Congo_hero_img_-_mobile.jpg",
+            "content_max_width": 780,
+            "mobile_text_position": "place-self-center text-center",
+            "desktop_text_position": "sm:place-self-center sm:text-center",
+            "subheading": "Sourced in Partnership",
+            "title": "Watalinga Cacao, Eastern Congo",
+            "title2": "",
+            "heading_tag": "h0",
+            "button_text": "",
+            "button_link": "",
+            "scroll_to_anchor": "",
+            "text_color": "#e5dac6",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30,
+            "background": "",
+            "background_gradient": ""
+          }
+        }
+      },
+      "block_order": [
+        "image_RN6Y9H"
+      ],
+      "settings": {
+        "full_width": true,
+        "show_and": false,
+        "allow_transparent_header": true,
+        "show_initial_transition": false,
+        "image_size": "auto",
+        "controls_type": "dots",
+        "transition_type": "fade_with_text",
+        "autoplay": false,
+        "cycle_speed": 6,
+        "background": "#f2f2f2",
+        "background_gradient": ""
+      }
+    },
+    "scrolling_text_L7Ag9U": {
+      "type": "scrolling-text",
+      "custom_css": [
+        ".section--tight {padding-top: 20px; padding-bottom: 20px;}",
+        ".scrolling-text__text {text-transform: none;}"
+      ],
+      "settings": {
+        "full_width": true,
+        "text": "The Source",
+        "text_size": "xsmall",
+        "text_style": "fill",
+        "scrolling_mode": "auto",
+        "scrolling_speed": 20,
+        "background": "#39180f",
+        "background_gradient": "",
+        "text_color": "#f5edde",
+        "text_gradient": ""
+      }
+    },
+    "multi_column_6bDbXF": {
+      "type": "multi-column",
+      "blocks": {
+        "item_p9axdP": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Congo_f1.jpg",
+            "column_size": "3",
+            "title": "Regenerative by Nature",
+            "heading_tag": "h4",
+            "content": "<p>Farmers grow cacao in small family plots under natural forest shade, restoring the land as they work it. Through soil regeneration, intercropping, biodiversity programs, and sustainable land management, every harvest gives back to the ecosystem it came from.</p>",
+            "link_url": "",
+            "link_text": "",
+            "link_style": "link",
+            "scroll_to_anchor": ""
+          }
+        },
+        "item_qCtJGV": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Congo_f2_4b0addfe-db3d-4461-87c0-34e5191fb2bb.jpg",
+            "column_size": "3",
+            "title": "Community Empowerment ",
+            "heading_tag": "h4",
+            "content": "<p>Community Empowerment We partner directly with Fairtrade so that development premiums flow back into the communities that earn them. That investment funds schools, healthcare, and training, turning each bean into lasting local progress.</p>",
+            "link_url": "",
+            "link_text": "",
+            "link_style": "link",
+            "scroll_to_anchor": ""
+          }
+        },
+        "item_ptjmER": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Original_Congo_f3.jpg",
+            "column_size": "3",
+            "title": "Biodiversity Preserved",
+            "heading_tag": "h4",
+            "content": "<p>Biodiversity Preserved Grown in the shadow of the Rwenzori Mountains and near Virunga's protected forests, our cacao is cultivated with conservation at its center, safeguarding one of East Africa's richest natural habitats.</p>",
+            "link_url": "",
+            "link_text": "",
+            "link_style": "link",
+            "scroll_to_anchor": ""
+          }
+        }
+      },
+      "block_order": [
+        "item_p9axdP",
+        "item_qCtJGV",
+        "item_ptjmER"
+      ],
+      "custom_css": [
+        ".section-full {padding-top: 48px; padding-bottom: 48px;}",
+        ".subheading {font-family: Legitima; font-style: italic;}",
+        "h2 {font-size: 50px;}",
+        ".h4 {font-family: Legitima; font-style: italic;}"
+      ],
+      "settings": {
+        "full_width": true,
+        "stack_on_mobile": false,
+        "gap": "small",
+        "text_alignment": "center",
+        "subheading": "THE HEART OF OUR CACAO",
+        "title": "Watalinga, Eastern Congo",
+        "content": "<p>Our Congo cacao journey begins in the Watalinga region of Eastern Congo, in the lush foothills of the Rwenzori Mountains. This is one of Africa's most biodiverse landscapes, sitting near the mountain gorilla habitats of Virunga. Through our partnership with <strong>Watalinga Cacao</strong>, we work alongside over <strong>5,000 smallholder farmers</strong> who cultivate cacao using agroforestry methods. For these families, cacao is more than a crop. It is a steady source of income and the foundation of community stability. The result is a beautiful flavor profile and a level of sustainability that can be rare to find in an African origin bean.</p>",
+        "background": "#39180f",
+        "background_gradient": "linear-gradient(180deg, rgba(57, 24, 15, 1), rgba(181, 131, 72, 0.78) 100%)",
+        "text_color": "#f5edde"
+      }
+    },
+    "slideshow_xjPcVa": {
+      "type": "slideshow",
+      "blocks": {
+        "image_xdegMb": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/IMG_5371.heic",
+            "content_max_width": 780,
+            "mobile_text_position": "place-self-center text-center",
+            "desktop_text_position": "sm:place-self-center sm:text-center",
+            "subheading": "",
+            "title": "",
+            "title2": "",
+            "heading_tag": "h0",
+            "button_text": "",
+            "button_link": "",
+            "scroll_to_anchor": "",
+            "text_color": "#ffffff",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "overlay_color": "#000000",
+            "overlay_opacity": 0,
+            "background": "",
+            "background_gradient": ""
+          }
+        },
+        "image_WRfadU": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/IMG_5555.heic",
+            "content_max_width": 400,
+            "mobile_text_position": "place-self-center text-center",
+            "desktop_text_position": "sm:place-self-center sm:text-center",
+            "subheading": "",
+            "title": "",
+            "title2": "",
+            "heading_tag": "h0",
+            "button_text": "",
+            "button_link": "",
+            "scroll_to_anchor": "",
+            "text_color": "#ffffff",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "overlay_color": "#000000",
+            "overlay_opacity": 0,
+            "background": "",
+            "background_gradient": ""
+          }
+        },
+        "image_AxKD8A": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/IMG_5414.heic",
+            "content_max_width": 780,
+            "mobile_text_position": "place-self-center text-center",
+            "desktop_text_position": "sm:place-self-center sm:text-center",
+            "subheading": "",
+            "title": "",
+            "title2": "",
+            "heading_tag": "h0",
+            "button_text": "",
+            "button_link": "",
+            "scroll_to_anchor": "",
+            "text_color": "#ffffff",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "overlay_color": "rgba(0,0,0,0)",
+            "overlay_opacity": 0,
+            "background": "",
+            "background_gradient": ""
+          }
+        },
+        "image_EXaQfG": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/PICTCB2_1.jpg",
+            "content_max_width": 780,
+            "mobile_text_position": "place-self-center text-center",
+            "desktop_text_position": "sm:place-self-center sm:text-center",
+            "subheading": "",
+            "title": "",
+            "title2": "",
+            "heading_tag": "h0",
+            "button_text": "",
+            "button_link": "",
+            "scroll_to_anchor": "",
+            "text_color": "#ffffff",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "overlay_color": "#000000",
+            "overlay_opacity": 0,
+            "background": "",
+            "background_gradient": ""
+          }
+        }
+      },
+      "block_order": [
+        "image_xdegMb",
+        "image_WRfadU",
+        "image_AxKD8A",
+        "image_EXaQfG"
+      ],
+      "custom_css": [
+        ".section-blends {padding-top: 32px; padding-bottom: 32px;}"
+      ],
+      "settings": {
+        "full_width": false,
+        "show_and": false,
+        "allow_transparent_header": true,
+        "show_initial_transition": false,
+        "image_size": "sm",
+        "controls_type": "dots",
+        "transition_type": "fade_with_text",
+        "autoplay": true,
+        "cycle_speed": 5,
+        "background": "#f5edde",
+        "background_gradient": "linear-gradient(180deg, rgba(196, 155, 106, 1), rgba(245, 237, 222, 1) 100%)"
+      }
+    },
+    "multi_column_yBxqWa": {
+      "type": "multi-column",
+      "blocks": {
+        "item_GTTTAG": {
+          "type": "item",
+          "settings": {
+            "column_size": "3",
+            "title": "1. Fermentation",
+            "heading_tag": "h3",
+            "content": "<p>Freshly harvested beans are fermented in traditional wooden boxes, developing the complex flavor molecules behind the bean's rich, fudge-forward character.</p>",
+            "link_url": "",
+            "link_text": "",
+            "link_style": "link",
+            "scroll_to_anchor": ""
+          }
+        },
+        "item_qdTJh9": {
+          "type": "item",
+          "settings": {
+            "column_size": "3",
+            "title": "2. Drying",
+            "heading_tag": "h3",
+            "content": "<p>Beans are sun-dried to bring moisture down to optimal levels for storage and shipment, locking in flavor and protecting quality.</p>",
+            "link_url": "",
+            "link_text": "",
+            "link_style": "link",
+            "scroll_to_anchor": ""
+          }
+        },
+        "item_YkRJQP": {
+          "type": "item",
+          "settings": {
+            "column_size": "3",
+            "title": "3. Collection",
+            "heading_tag": "h3",
+            "content": "<p>Dried beans are gathered by organized farmer groups, keeping traceability intact from family plot to export.</p>",
+            "link_url": "",
+            "link_text": "",
+            "link_style": "link",
+            "scroll_to_anchor": ""
+          }
+        }
+      },
+      "block_order": [
+        "item_GTTTAG",
+        "item_qdTJh9",
+        "item_YkRJQP"
+      ],
+      "custom_css": [
+        ".section-blends {padding-top: 32px; padding-bottom: 32px;}",
+        ".h3 {font-family: Legtima; font-style: italic; text-align: left;}",
+        "p {text-align: left;}"
+      ],
+      "name": "Multi-column",
+      "settings": {
+        "full_width": true,
+        "stack_on_mobile": false,
+        "gap": "medium",
+        "text_alignment": "center",
+        "subheading": "",
+        "title": "Post‑Harvest Processing",
+        "content": "",
+        "background": "",
+        "background_gradient": "",
+        "text_color": ""
+      }
+    },
+    "media_with_text_ixDjEc": {
+      "type": "media-with-text",
+      "blocks": {
+        "image_dRAKCp": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Congo_farm_thumbnail.jpg",
+            "media_width": 50,
+            "media_position": "start",
+            "text_position": "place-self-center text-center",
+            "icon": "none",
+            "icon_width": 48,
+            "subheading": "OUR PARTNER",
+            "title": "Watalinga Cacao",
+            "content": "<p>Through our partnership with Watalinga Cacao, production supports a wide range of community development initiatives, including bilingual universities, maternity wards and healthcare facilities, community radio stations, and the construction and rehabilitation of 5 primary schools and 4 secondary schools, alongside training and employment programs for farmers. We also work directly with Fairtrade to protect farmer livelihoods and ensure development premiums are paid back to the communities. Our Organic and FairTrade cacao is produced in collaboration with over 5,000 smallholder farmers.</p>",
+            "link_text": "",
+            "link_url": "",
+            "background": "#e5dac6",
+            "background_gradient": "",
+            "text_color": "#2f130c",
+            "text_gradient": "",
+            "button_background": "",
+            "button_text_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "image_dRAKCp"
+      ],
+      "custom_css": [
+        ".section-blends {padding-top: 32px; padding-bottom: 32px;}",
+        "p {text-align: left;}"
+      ],
+      "settings": {
+        "full_width": false,
+        "spacing": "small"
+      }
+    },
+    "media_with_text_Aq4MtC": {
+      "type": "media-with-text",
+      "blocks": {
+        "image_3dFmeR": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/EDITED-293.jpg",
+            "media_width": 50,
+            "media_position": "start",
+            "text_position": "place-self-center text-center",
+            "icon": "none",
+            "icon_width": 48,
+            "subheading": "",
+            "title": "Our Partner",
+            "content": "<p><em><strong>Latitude Trade Company</strong></em> produces award-winning specialty cacao employing more than 50 organized rural collection points for producers to sell fresh cacao weekly into the network. The producers receive a premium cash price at the point-of-sale. Semuliki Forest cacao is sourced from the region around Bundibugyo in Western Uganda. </p>",
+            "link_text": "",
+            "link_url": "",
+            "background": "#b58348",
+            "background_gradient": "linear-gradient(221deg, rgba(181, 131, 72, 0.45), rgba(181, 131, 72, 0.71) 100%)",
+            "text_color": "#ffffff",
+            "text_gradient": "",
+            "button_background": "",
+            "button_text_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "image_3dFmeR"
+      ],
+      "disabled": true,
+      "custom_css": [
+        ".section-blends {padding-top: 48px; padding-bottom: 32px;}"
+      ],
+      "settings": {
+        "full_width": false,
+        "spacing": "none"
+      }
+    },
+    "impact_text_a4HWf7": {
+      "type": "impact-text",
+      "blocks": {
+        "item_M6mRc9": {
+          "type": "item",
+          "settings": {
+            "title": "The Farmers",
+            "title2": "",
+            "subheading": "Stewards of Land and Community",
+            "content": "<p>Behind every bean are farmers who pour their knowledge and care into the love of cacao. Our commitment to them goes beyond transactions. It is about lasting relationships, healthier land, and stronger communities.</p>",
+            "button_text": "",
+            "button_url": "",
+            "scroll_to_anchor": "",
+            "animate_impact_text": false,
+            "animate_impact_text_duration": 2
+          }
+        }
+      },
+      "block_order": [
+        "item_M6mRc9"
+      ],
+      "custom_css": [
+        "@media (min-width: 749px) {.heading {font-size: 70px; }}",
+        ".section-blends {padding-top: 8px; padding-bottom: 0px;}",
+        ".h4 {font-family: Legitima; font-style: italic;}"
+      ],
+      "settings": {
+        "full_width": true,
+        "stack_mobile": true,
+        "text_alignment": "center",
+        "impact_text_style": "fill",
+        "text_divider": "none",
+        "impact_text_size_ratio": 0.9,
+        "background": "",
+        "background_gradient": "",
+        "heading_text_color": "",
+        "heading_gradient": "",
+        "text_color": "",
+        "button_background": "",
+        "button_text_color": ""
+      }
+    },
+    "images_with_text_scrolling_fNr4dJ": {
+      "type": "images-with-text-scrolling",
+      "blocks": {
+        "item_cJCJTp": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Congo_Galary_4.jpg",
+            "icon": "none",
+            "icon_width": 48,
+            "title": "Restoration Expertise",
+            "content": "<p>Farmers receive ongoing technical training across the full growing cycle, from preparing the land and establishing nurseries to shade management, pruning, soil and fertility management, and conservation. These methods restore ecosystems while producing consistently high-quality cacao.</p>"
+          }
+        },
+        "item_6Wmz94": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Congo_Galary_5.jpg",
+            "icon": "none",
+            "icon_width": 48,
+            "title": "Community Investment",
+            "content": "<p>Development premiums fund real infrastructure: bilingual universities, maternity wards and healthcare facilities, community radio stations, and the construction and rehabilitation of 5 primary schools and 4 secondary schools. Cacao becomes a foundation for opportunity.</p>"
+          }
+        },
+        "item_YT7ntL": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Congo_Galary_6.jpg",
+            "icon": "none",
+            "icon_width": 48,
+            "title": "Conservation in Action",
+            "content": "<p>Cultivated under natural forest shade in one of East Africa's most biodiverse regions, our cacao protects the land as it grows. Through biodiversity programs and sustainable land management, farmers help preserve the habitats that surround them, including the forests near Virunga.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "item_cJCJTp",
+        "item_6Wmz94",
+        "item_YT7ntL"
+      ],
+      "custom_css": [
+        ".section-blends {padding-top: 32px; padding-bottom: 32px;}"
+      ],
+      "settings": {
+        "full_width": true,
+        "stack_on_mobile": false,
+        "show_counter": true,
+        "desktop_image_effect": "reveal",
+        "image_position": "end",
+        "background": "",
+        "background_gradient": "",
+        "text_color": "",
+        "heading_color": "",
+        "heading_gradient": ""
+      }
+    },
+    "specification_table_UX8drd": {
+      "type": "specification-table",
+      "blocks": {
+        "row_QpngPC": {
+          "type": "row",
+          "settings": {
+            "heading": "Region",
+            "value": "<ul><li><strong>Location:</strong> Watalinga region, Eastern Congo, foothills of the Rwenzori Mountains</li><li><strong>Conditions:</strong> High biodiversity, natural forest shade, near Virunga's mountain gorilla habitats</li></ul>"
+          }
+        },
+        "row_Uyqc49": {
+          "type": "row",
+          "settings": {
+            "heading": "Farming Community",
+            "value": "<ul><li><strong>Producers:</strong> 5,000+ smallholder farmers</li><li><strong>Farm Structure:</strong> Small family plots cultivated under natural forest shade</li><li><strong>Method:</strong> Regenerative agroforestry with intercropping and soil regeneration</li></ul>"
+          }
+        },
+        "row_CDgrAp": {
+          "type": "row",
+          "settings": {
+            "heading": "Post-Harvest",
+            "value": "<ul><li><strong>Fermentation:</strong> Fermented in traditional wooden boxes</li><li><strong>Drying:</strong> Sun-dried to optimal moisture</li><li><strong>Collection:</strong> Gathered by organized farmer groups</li></ul>"
+          }
+        },
+        "row_kb9LKU": {
+          "type": "row",
+          "settings": {
+            "heading": "Certifications",
+            "value": "<ul><li>USDA Organic</li><li>Fair Trade USA</li></ul>"
+          }
+        },
+        "row_mMe7zx": {
+          "type": "row",
+          "settings": {
+            "heading": "Flavor Profile",
+            "value": "<ul><li>Bright tropical fruit notes</li><li>Red fruit notes</li><li>Fudgy cocoa flavor</li><li>Balanced acidity with strong fermentation potential</li><li>Among East Africa's finest quality cocoa, with a palette similar to West Africa. Well-suited for fine chocolate applications.</li></ul>"
+          }
+        },
+        "row_zj6YyJ": {
+          "type": "row",
+          "settings": {
+            "heading": "Heading Community Impact",
+            "value": "<ul><li>Development premiums paid back to communities through Fairtrade</li><li>5 primary schools and 4 secondary schools built and rehabilitated</li><li>Maternity wards, healthcare facilities, and bilingual universities</li><li>Training and employment programs for farmers</li></ul>"
+          }
+        }
+      },
+      "block_order": [
+        "row_QpngPC",
+        "row_Uyqc49",
+        "row_CDgrAp",
+        "row_kb9LKU",
+        "row_mMe7zx",
+        "row_zj6YyJ"
+      ],
+      "custom_css": [
+        ".section-blends {padding-top: 32px; padding-bottom: 32px;}"
+      ],
+      "name": "Specification table",
+      "settings": {
+        "full_width": true,
+        "subheading": "",
+        "title": "",
+        "content": "",
+        "button_text": "",
+        "button_url": "",
+        "text_position": "start",
+        "max_rows": 10,
+        "view_all_text": "View all",
+        "view_less_text": "View less",
+        "background": "",
+        "background_gradient": "",
+        "text_color": "#2f130c",
+        "heading_color": "",
+        "heading_gradient": "",
+        "button_background": "",
+        "button_text_color": "",
+        "chart_background": "",
+        "chart_text_color": "",
+        "chart_true_false_color": ""
+      }
+    },
+    "scrolling_text_PVh9PP": {
+      "type": "scrolling-text",
+      "disabled": true,
+      "custom_css": [
+        ".section--tight {padding-top: 20px; padding-bottom: 20px;}",
+        ".scrolling-text__text {text-transform: none;}"
+      ],
+      "settings": {
+        "full_width": true,
+        "text": "Sustainable Packaging",
+        "text_size": "xsmall",
+        "text_style": "fill",
+        "scrolling_mode": "auto",
+        "scrolling_speed": 10,
+        "background": "#212619",
+        "background_gradient": "",
+        "text_color": "#f5edde",
+        "text_gradient": ""
+      }
+    },
+    "faq_dAbGJK": {
+      "type": "faq",
+      "blocks": {
+        "item_3N6Uzr": {
+          "type": "item",
+          "settings": {
+            "title": "Where does our Congo cacao come from?",
+            "content": "<p>Our Congo cacao is grown in the Watalinga region of Eastern Congo, in the foothills of the Rwenzori Mountains near Virunga's mountain gorilla habitats. It is one of Africa's most biodiverse regions. Through our partnership with Watalinga Cacao, we work with over 5,000 smallholder farmers who cultivate cacao using agroforestry methods on small family plots under natural forest shade.</p>",
+            "button_label": "",
+            "button_link": ""
+          }
+        },
+        "item_P8FJRY": {
+          "type": "item",
+          "settings": {
+            "title": "How does our sourcing support these communities?",
+            "content": "<p>We work directly with Fairtrade to protect farmer livelihoods and ensure development premiums are paid back to the communities. Those premiums have funded bilingual universities, maternity wards and healthcare facilities, community radio stations, and the construction and rehabilitation of 5 primary schools and 4 secondary schools, along with training and employment programs for farmers.</p>",
+            "button_label": "",
+            "button_link": ""
+          }
+        },
+        "item_AkGMgC": {
+          "type": "item",
+          "settings": {
+            "title": "What does Watalinga cacao taste like?",
+            "content": "<p>This region produces some of East Africa's finest quality cocoa, with a palette similar to West Africa. Expect deep, fudgy cocoa depth with slight red fruit notes, low acidity, all well-suited for fine chocolate.</p>",
+            "button_label": "",
+            "button_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "item_3N6Uzr",
+        "item_P8FJRY",
+        "item_AkGMgC"
+      ],
+      "custom_css": [
+        ".section-blends {padding-top: 32px; padding-bottom: 8px;}",
+        "h2 {font-family: Legitima; font-style: italic;}"
+      ],
+      "settings": {
+        "full_width": true,
+        "subheading": "",
+        "title": "Frequently Asked Questions",
+        "content": "",
+        "team_avatar_width": 160,
+        "support_hours": "",
+        "answer_time": "",
+        "button_text": "",
+        "button_url": "",
+        "text_position": "center",
+        "background": "",
+        "background_gradient": "",
+        "text_color": "",
+        "heading_color": "",
+        "heading_gradient": "",
+        "button_background": "",
+        "button_text_color": "",
+        "accordion_background": "#f5edde",
+        "accordion_text_color": ""
+      }
+    }
+  },
+  "order": [
+    "main",
+    "slideshow_ipcQzX",
+    "scrolling_text_L7Ag9U",
+    "multi_column_6bDbXF",
+    "slideshow_xjPcVa",
+    "multi_column_yBxqWa",
+    "media_with_text_ixDjEc",
+    "media_with_text_Aq4MtC",
+    "impact_text_a4HWf7",
+    "images_with_text_scrolling_fNr4dJ",
+    "specification_table_UX8drd",
+    "scrolling_text_PVh9PP",
+    "faq_dAbGJK"
+  ]
+}

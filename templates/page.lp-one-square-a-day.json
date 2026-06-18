@@ -1,0 +1,536 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "content_width": "80ch"
+      }
+    },
+    "custom_html_fmpde3": {
+      "type": "custom-html",
+      "disabled": true,
+      "settings": {
+        "full_width": true,
+        "remove_vertical_spacing": false,
+        "remove_horizontal_spacing": false,
+        "html": "<div class=\"klaviyo-form-WwnVfB\"></div>",
+        "background": "",
+        "background_gradient": "",
+        "text_color": ""
+      }
+    },
+    "image_with_text_overlay_m63B9f": {
+      "type": "image-with-text-overlay",
+      "blocks": {
+        "heading_gTdBBA": {
+          "type": "heading",
+          "settings": {
+            "text": "One Square a Day",
+            "heading_tag": "h0"
+          }
+        },
+        "richtext_LaUpBH": {
+          "type": "richtext",
+          "settings": {
+            "content": "<p>The simplest ritual you'll ever build. And one that actually does something.</p>"
+          }
+        },
+        "button_pWDBAw": {
+          "type": "button",
+          "settings": {
+            "style": "fill",
+            "size": "xl",
+            "text": "START YOUR RITUAL TODAY & GET 40% OFF",
+            "url": "https://theconsciousbar.co/apps/subscriptions/bb/l13whyk1",
+            "background": "",
+            "text_color": ""
+          }
+        },
+        "richtext_disclaimer": {
+          "type": "richtext",
+          "settings": {
+            "content": "<p>40% off your first subscription order. Every order after that, you save up to 30%</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_gTdBBA",
+        "richtext_LaUpBH",
+        "button_pWDBAw",
+        "richtext_disclaimer"
+      ],
+      "custom_css": [
+        ".section-blends {padding-top: 0; padding-bottom: 0;}"
+      ],
+      "name": "Image with text overlay",
+      "settings": {
+        "full_width": true,
+        "allow_transparent_header": true,
+        "enable_parallax": true,
+        "image_size": "lg",
+        "image": "shopify://shop_images/Hero_slider.jpg",
+        "mobile_text_position": "place-self-center text-center",
+        "desktop_text_position": "sm:place-self-center-start sm:text-start",
+        "text_color": "#2f130c",
+        "overlay_color": "#000000",
+        "overlay_opacity": 0
+      }
+    },
+    "media_with_text_yirKgC": {
+      "type": "media-with-text",
+      "blocks": {
+        "image_DtpyTd": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Blend.png",
+            "media_width": 50,
+            "media_position": "end",
+            "text_position": "place-self-center-start text-start",
+            "icon": "none",
+            "icon_width": 48,
+            "subheading": "",
+            "title": "Why one square?",
+            "content": "<p>Not a handful. Not a bar in one sitting. One square, about 10 to 15 grams of 70%+ dark chocolate.</p><p>It's the amount that shows up consistently in the research. Small enough to be effortless. Large enough to actually work. The ritual isn't about restraint. It's about consistency. Because the benefits of dark chocolate don't show up once, they build over time.</p>",
+            "link_text": "",
+            "link_url": "",
+            "background": "rgba(0,0,0,0)",
+            "background_gradient": "",
+            "text_color": "#2f130c",
+            "text_gradient": "",
+            "button_background": "",
+            "button_text_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "image_DtpyTd"
+      ],
+      "custom_css": [
+        ".section-full {padding-bottom: 8px;}",
+        "h1 {font-size: 3em;}",
+        ".text-custom {padding: 0;}"
+      ],
+      "name": "Media with text",
+      "settings": {
+        "full_width": false,
+        "spacing": "small"
+      }
+    },
+    "scrolling_text_fTPaVP": {
+      "type": "scrolling-text",
+      "name": "Scrolling text",
+      "settings": {
+        "full_width": true,
+        "text": "The Conscious Bar",
+        "text_size": "small",
+        "text_style": "fill",
+        "scrolling_mode": "scroll",
+        "scrolling_speed": 20,
+        "background": "",
+        "background_gradient": "",
+        "text_color": "#dac8a8",
+        "text_gradient": ""
+      }
+    },
+    "impact_text_7akjmM": {
+      "type": "impact-text",
+      "blocks": {
+        "item_A8yqc9": {
+          "type": "item",
+          "settings": {
+            "title": "",
+            "title2": "",
+            "subheading": "",
+            "content": "<h1>What happens inside your body when you make this a daily habit?</h1><p>Every time you eat a square of dark chocolate, something happens inside your body. And when you do it consistently, those things start to stack. Here's the timeline:</p>",
+            "button_text": "",
+            "button_url": "",
+            "scroll_to_anchor": "",
+            "animate_impact_text": false,
+            "animate_impact_text_duration": 2
+          }
+        }
+      },
+      "block_order": [
+        "item_A8yqc9"
+      ],
+      "custom_css": [
+        "h1 {font-size: 3rem;}",
+        ".section-blends {padding-top: 32px; padding-bottom: 0px;}"
+      ],
+      "name": "Impact text",
+      "settings": {
+        "full_width": true,
+        "stack_mobile": true,
+        "text_alignment": "center",
+        "impact_text_style": "fill",
+        "text_divider": "none",
+        "impact_text_size_ratio": 1,
+        "background": "",
+        "background_gradient": "",
+        "heading_text_color": "",
+        "heading_gradient": "",
+        "text_color": "",
+        "button_background": "",
+        "button_text_color": ""
+      }
+    },
+    "images_with_text_scrolling_JWT4gW": {
+      "type": "images-with-text-scrolling",
+      "blocks": {
+        "item_E3Fxze": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Frame_1.jpg",
+            "icon": "none",
+            "icon_width": 48,
+            "title": "The First Rush",
+            "content": "<h6><em>Hour 2</em></h6><p>Within two hours of your first square, your body is already responding.</p><p></p><ul><li><strong>Nitric oxide is released:</strong> Your arteries relax and widen. Blood moves more easily, blood pressure softens.</li></ul><p></p><ul><li><strong>Focus sharpens: </strong>Theobromine, a natural compound in cacao, gently blocks the brain receptors that make you feel tired. Smoother than caffeine, no crash.</li></ul><p></p><ul><li><strong>Your mood lifts: </strong>Cacao triggers a small release of anandamide (the bliss molecule) and PEA. Quiet, real, and almost immediate.</li></ul><p><strong>One square. Two hours. Better circulation, clearer head, better mood.</strong></p><p><em>(Healthline, 2023; Verywell Health, 2024)</em></p>"
+          }
+        },
+        "item_qF3Gcx": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Frame_2.jpg",
+            "icon": "none",
+            "icon_width": 48,
+            "title": "The Gut Shift",
+            "content": "<h6><em>Day  3–7</em></h6><p>By day five, something starts happening deeper in your digestive system.</p><ul><li><strong>Cocoa polyphenols reach your large intestine: </strong>They become fuel for your gut bacteria, the good kind.</li></ul><p></p><ul><li><strong>Beneficial bacteria multiply: </strong> Lactobacillus and Bifidobacterium grow. Harmful strains get crowded out.</li></ul><p></p><ul><li><strong>Your gut-brain connection strengthens: </strong>Better microbiome, better mood and mental clarity. They're directly linked.</li></ul><p></p><p><strong>You're not just eating chocolate. You're feeding your microbiome.</strong></p><p><em>(Verywell Health, 2024)</em></p>"
+          }
+        },
+        "item_y8zwCr": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Frame_3_026d3f57-372c-4d27-b287-c776ee6fbe7f.jpg",
+            "icon": "none",
+            "icon_width": 48,
+            "title": "The New Normal",
+            "content": "<h6><em>Day 8–15</em></h6><p>The benefits stop being a temporary reaction and start becoming your body's new baseline.</p><ul><li><strong>Blood vessel flexibility holds all day: </strong>Not just after eating, your arteries stay more elastic around the clock.</li></ul><p></p><ul><li><strong>Blood pressure trends downward: </strong>In people with mild hypertension, studies track measurable drops by mid-month.</li></ul><p></p><ul><li><strong>Cortisol starts to level off: </strong>Magnesium in cacao helps regulate your stress response. Fewer overreactions, steadier baseline.</li></ul><p></p><p><strong>Two weeks in. Your body is running on a different baseline.</strong></p><p><em>(USC Journal, Cocoa Flavanols & Cardiovascular Health; Healthline, 2023)</em></p>"
+          }
+        },
+        "item_7VEgzk": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Frame_4_reframed.jpg",
+            "icon": "none",
+            "icon_width": 48,
+            "title": "The Compound Effect",
+            "content": "<h6><em>Day 16–30</em></h6><p>By the final stretch, the changes show up in your brain, your cholesterol, and your skin.</p><ul><li><strong>Cognitive performance improves. </strong>Blood flow to the brain's memory centers increases. Studies note better verbal fluency and faster problem-solving by day 21 to 30.</li></ul><p></p><ul><li><strong>Cholesterol gets remodeled. </strong>Oxidized LDL goes down. Protective HDL goes up modestly.</li></ul><p></p><ul><li><strong>Skin becomes more resilient. </strong>Polyphenols accumulate over time, improving hydration and roughly doubling UV damage resistance.</li></ul><p></p><p><strong>Day 30 isn't the finish line. It's where the habit starts paying dividends.</strong></p><p><em>(Medical News Today; Health.com, 2024; Healthline, 2023)</em></p>"
+          }
+        }
+      },
+      "block_order": [
+        "item_E3Fxze",
+        "item_qF3Gcx",
+        "item_y8zwCr",
+        "item_7VEgzk"
+      ],
+      "custom_css": [
+        ".section-blends {padding-top: 40px;}",
+        "@media screen and (max-width: 767px) {* {text-align: left; }}"
+      ],
+      "name": "Images and text scrolling",
+      "settings": {
+        "full_width": true,
+        "stack_on_mobile": true,
+        "show_counter": false,
+        "desktop_image_effect": "fade",
+        "image_position": "start",
+        "background": "",
+        "background_gradient": "",
+        "text_color": "",
+        "heading_color": "",
+        "heading_gradient": ""
+      }
+    },
+    "slideshow_ehad6h": {
+      "type": "slideshow",
+      "blocks": {
+        "video_hyQRQ6": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/LOWRES_webheadervideo_v1_mateo (1) (1).mp4",
+            "content_max_width": 780,
+            "mobile_text_position": "place-self-center text-center",
+            "desktop_text_position": "sm:place-self-center sm:text-center",
+            "subheading": "",
+            "title": "",
+            "word_with_spacing": "",
+            "heading_tag": "h0",
+            "button_text": "",
+            "button_link": "",
+            "scroll_to_anchor": "",
+            "text_color": "rgba(0,0,0,0)",
+            "button_background": "rgba(0,0,0,0)",
+            "button_text_color": "#000000",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30,
+            "background": "",
+            "background_gradient": ""
+          }
+        }
+      },
+      "block_order": [
+        "video_hyQRQ6"
+      ],
+      "custom_css": [
+        ".slideshow {padding-top: 0px; padding-bottom: 24px;}"
+      ],
+      "name": "Slideshow",
+      "settings": {
+        "full_width": false,
+        "show_and": false,
+        "allow_transparent_header": true,
+        "show_initial_transition": false,
+        "image_size": "md",
+        "controls_type": "dots",
+        "transition_type": "fade_with_text",
+        "autoplay": false,
+        "cycle_speed": 6,
+        "background": "rgba(0,0,0,0)",
+        "background_gradient": "linear-gradient(180deg, rgba(47, 19, 12, 0) 20%, rgba(47, 19, 12, 1) 73%)"
+      }
+    },
+    "impact_text_NX8rwD": {
+      "type": "impact-text",
+      "blocks": {
+        "item_wWdTU7": {
+          "type": "item",
+          "settings": {
+            "title": "",
+            "title2": "",
+            "subheading": "",
+            "content": "<h3>None of this happens from one square.</h3><h1>All of it happens from one square, <em>every day</em>.</h1><h1></h1><p><em>Research refers to high-cacao dark chocolate (70%+) consumed in small daily amounts (~10–15g). Results vary by individual.</em></p>",
+            "button_text": "",
+            "button_url": "",
+            "scroll_to_anchor": "",
+            "animate_impact_text": false,
+            "animate_impact_text_duration": 2
+          }
+        }
+      },
+      "block_order": [
+        "item_wWdTU7"
+      ],
+      "custom_css": [
+        ".section-full {padding-bottom: 40px;}"
+      ],
+      "name": "Impact text",
+      "settings": {
+        "full_width": true,
+        "stack_mobile": true,
+        "text_alignment": "center",
+        "impact_text_style": "fill",
+        "text_divider": "none",
+        "impact_text_size_ratio": 1,
+        "background": "#2f130c",
+        "background_gradient": "",
+        "heading_text_color": "",
+        "heading_gradient": "",
+        "text_color": "#f5edde",
+        "button_background": "",
+        "button_text_color": ""
+      }
+    },
+    "images_with_text_scrolling_GP6K6P": {
+      "type": "images-with-text-scrolling",
+      "blocks": {
+        "item_jFTmqf": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Frame_6.jpg",
+            "icon": "none",
+            "icon_width": 48,
+            "title": "Not all dark chocolate gets you here.",
+            "content": "<p>The timeline above applies to clean, high-cacao dark chocolate. It does not apply to most of what's on store shelves.</p><p>Conventional dark chocolate is made with refined sugar which counteracts many of the benefits cacao offers. It may contain emulsifiers, fillers, and natural flavors that add nothing. And it's often made from commodity cacao with no traceability. This is where heavy metal contamination risk becomes real.</p><p>We made The Conscious Bar with three ingredients: organic cacao, organic dates, and organic cacao butter. No refined sugar. No fillers. Nothing that opposes what the cacao is doing. Our cacao is directly traded, we know where it comes from and we can trace it. Because what's in your chocolate starts long before it reaches your hands.</p>"
+          }
+        },
+        "item_xhhQMr": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Frame_5.jpg",
+            "icon": "none",
+            "icon_width": 48,
+            "title": "How to make this stick.",
+            "content": "<p>The hardest part isn't the chocolate. It's remembering to do anything consistently.</p><p>Here's what tends to work:</p><ul><li>Pair it with something you already do. Morning coffee. Afternoon break. After dinner.</li></ul><p></p><ul><li>Keep the bar somewhere visible, not buried in a drawer.</li></ul><p></p><ul><li>One square is enough. You don't need more for the ritual to work.</li></ul><p>The goal isn't willpower. It's just making the default choice a good one.</p>"
+          }
+        },
+        "item_TBGxmb": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Frame_7.jpg",
+            "icon": "none",
+            "icon_width": 48,
+            "title": "The easiest way to never break the ritual.",
+            "content": "<p>Running out is the most common reason rituals fall apart.</p><p>A subscription means your chocolate shows up before you realize you need it. No reordering. No gaps. Just the ritual, already handled.<br/><br/><a href=\"https://theconsciousbar.co/apps/subscriptions/bb/l13whyk1\" title=\"https://theconsciousbar.co/apps/subscriptions/bb/l13whyk1\"><strong>Start Your Ritual & Get 40% Off First Your Order →</strong></a></p>"
+          }
+        }
+      },
+      "block_order": [
+        "item_jFTmqf",
+        "item_xhhQMr",
+        "item_TBGxmb"
+      ],
+      "custom_css": [
+        "@media screen and (max-width: 767px) {* {text-align: left; }}",
+        ".section-full {padding-top: 0px;}"
+      ],
+      "name": "Images and text scrolling",
+      "settings": {
+        "full_width": true,
+        "stack_on_mobile": true,
+        "show_counter": true,
+        "desktop_image_effect": "reveal",
+        "image_position": "end",
+        "background": "#2f130c",
+        "background_gradient": "",
+        "text_color": "#f5edde",
+        "heading_color": "",
+        "heading_gradient": ""
+      }
+    },
+    "featured_collection_3gcdb7": {
+      "type": "featured-collection",
+      "custom_css": [
+        "h2 {text-align: left;}"
+      ],
+      "name": "Featured collection",
+      "settings": {
+        "anchor_id": "",
+        "collection": "best-sellers",
+        "products": [],
+        "full_width": true,
+        "stack_products": false,
+        "show_progress_bar": false,
+        "products_count": 50,
+        "products_per_row_mobile": "1",
+        "products_per_row_desktop": 3,
+        "subheading": "",
+        "title": "The Conscious Bar. Three ingredients. Seven flavors.",
+        "heading_tag": "h2",
+        "content": "",
+        "link_url": "",
+        "link_text": "View all",
+        "background": "",
+        "background_gradient": "",
+        "text_color": "",
+        "heading_color": "",
+        "heading_gradient": "",
+        "product_card_background": "",
+        "product_card_text_color": ""
+      }
+    },
+    "testimonials_AxKUqy": {
+      "type": "testimonials",
+      "blocks": {
+        "testimonial_7WntdR": {
+          "type": "testimonial",
+          "settings": {
+            "image": "shopify://shop_images/liana.jpg",
+            "round_avatar": true,
+            "show_rating": true,
+            "rating": 4,
+            "author": "Liana Werner-Gray | Certified Nutritionist & Best-Selling Author 'Cancer-Free with Food'",
+            "show_verified_badge": true,
+            "verified_badge_text": "Verified Buyer",
+            "title": "",
+            "content": "<p>“The first thing I did when I saw The Conscious Bar chocolate was to look at the ingredients and I must say, wow! A premium chocolate bar, vegan & gently sweetened with organic dates! I was so excited to try it, and as soon as I tasted it I was amazed. The flavors are incredible, very uplifting and you can clearly taste the pure ingredients which are essentially two superfoods and nothing else.</p>"
+          }
+        },
+        "testimonial_dBpKC8": {
+          "type": "testimonial",
+          "settings": {
+            "image": "shopify://shop_images/IMG_3359.jpg",
+            "round_avatar": true,
+            "show_rating": true,
+            "rating": 5,
+            "author": "Sean Shabani | Health and Wellness Advocate, Co-Founder of Carnivoreishh ",
+            "show_verified_badge": true,
+            "verified_badge_text": "Verified Buyer",
+            "title": "",
+            "content": "<p>“Transparency and integrity are at the core of everything carnivoreishh stand for, and The Conscious Bar perfectly aligns with that mission. It’s not just a chocolate bar; it’s the cleanest on the planet—truly sustainable, ethically sourced, and incredibly indulgent. You can feel good about every bite, knowing you’re choosing a product that prioritizes both health and the environment. Thank you for setting the standard so high!”</p>"
+          }
+        },
+        "testimonial_n6PwEt": {
+          "type": "testimonial",
+          "settings": {
+            "image": "shopify://shop_images/test.jpg",
+            "round_avatar": true,
+            "show_rating": true,
+            "rating": 4,
+            "author": "John Iatrellis | Corporate Executive Chef, Lifehouse Hotels",
+            "show_verified_badge": true,
+            "verified_badge_text": "Verified Buyer",
+            "title": "",
+            "content": "<p>\"The Conscious Bar is truly innovating the craft chocolate space. As a Chef we try to speak the language of the foods from the lands in which our journey has allowed us to experience. These guys speak in the most fluent and natural epicurean language with delicious, clean & honest ingredients that fuel the soul and literally give back to mother nature through their commitment to sustainability.\"</p>"
+          }
+        }
+      },
+      "block_order": [
+        "testimonial_7WntdR",
+        "testimonial_dBpKC8",
+        "testimonial_n6PwEt"
+      ],
+      "custom_css": [
+        ".section-blends {padding-top: 0;}",
+        "@media screen and (max-width: 767px) {* {text-align: left; }}"
+      ],
+      "name": "Testimonials",
+      "settings": {
+        "full_width": true,
+        "stack_testimonials": false,
+        "subheading": "",
+        "title": "What experts are saying:",
+        "content": "",
+        "link_url": "",
+        "link_text": "",
+        "background": "",
+        "background_gradient": "",
+        "text_color": "",
+        "heading_color": "",
+        "heading_gradient": "",
+        "testimonial_card_background": "",
+        "testimonial_card_text_color": "",
+        "verified_badge_background": "#2e7d4f",
+        "verified_badge_text_color": "#ffffff"
+      }
+    },
+    "newsletter_v2_KRaGFb": {
+      "type": "newsletter_v2",
+      "custom_css": [
+        "a {min-width: 260px;}"
+      ],
+      "name": "Newsletter V2",
+      "settings": {
+        "heading_text": "Start Your Ritual Today",
+        "paragraph_text": "Your first subscription order is 40% off.\nEvery order after that, you save up to 30%.",
+        "button_text": "GET UPTO 40% OFF",
+        "circle_link": "https://theconsciousbar.co/apps/subscriptions/bb/l13whyk1"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "custom_html_fmpde3",
+    "image_with_text_overlay_m63B9f",
+    "media_with_text_yirKgC",
+    "scrolling_text_fTPaVP",
+    "impact_text_7akjmM",
+    "images_with_text_scrolling_JWT4gW",
+    "slideshow_ehad6h",
+    "impact_text_NX8rwD",
+    "images_with_text_scrolling_GP6K6P",
+    "newsletter_v2_KRaGFb",
+    "testimonials_AxKUqy",
+    "featured_collection_3gcdb7"
+  ]
+}

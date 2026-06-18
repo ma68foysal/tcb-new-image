@@ -1,0 +1,917 @@
+{%- render 'section-spacing-collapsing' -%}
+
+{%- liquid
+  assign collection = section.settings.collection
+  assign products_count = section.settings.products_count | default: 12
+  assign heading = section.settings.title
+  assign subheading = section.settings.subheading
+  assign content = section.settings.content
+  assign empty_text = section.settings.empty_text | default: 'Your bulk list is empty. Add products from the grid.'
+  assign bulk_add_label = section.settings.bulk_add_label | default: 'Bulk add to cart'
+  assign add_label = section.settings.add_label | default: 'Add'
+  assign sidebar_title = section.settings.sidebar_title | default: 'Bulk list'
+  assign case_note = section.settings.case_note
+-%}
+
+<style>
+  #shopify-section-{{ section.id }} .bulk-order {
+    --bulk-grid-columns: 3;
+    --bulk-gap: var(--spacing-6, 24px);
+    --bulk-card-radius: var(--block-border-radius, 8px);
+    --bulk-border: 1px solid rgb(var(--text-primary) / 0.12);
+  }
+
+  #shopify-section-{{ section.id }} .bulk-order__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: var(--bulk-gap);
+    align-items: start;
+  }
+
+  #shopify-section-{{ section.id }} .bulk-order__grid {
+    display: grid;
+    grid-template-columns: repeat(var(--bulk-grid-columns), minmax(0, 1fr));
+    gap: var(--bulk-gap);
+  }
+
+  #shopify-section-{{ section.id }} .bulk-order__card {
+    display: flex;
+    flex-direction: column;
+    background: rgb(var(--product-card-background, var(--background-primary)));
+    color: rgb(var(--product-card-text-color, var(--text-primary)));
+    border: var(--bulk-border);
+    border-radius: var(--bulk-card-radius);
+    overflow: hidden;
+  }
+
+  #shopify-section-{{ section.id }} .bulk-order__card-media {
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background: rgb(var(--text-primary) / 0.04);
+  }
+
+  #shopify-section-{{ section.id }} .bulk-order__card-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  #shopify-section-{{ section.id }} .bulk-order__card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 14px;
+    flex: 1;
+  }
+
+  #shopify-section-{{ section.id }} .bulk-order__card-title {
+    font-weight: 600;
+    font-size: 15px;
+    line-height: 1.3;
+    color: inherit;
+    text-decoration: none;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  #shopify-section-{{ section.id }} .bulk-order__card-case {
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.3;
+    opacity: 0.65;
+    margin-top: -2px;
+  }
+
+  #shopify-section-{{ section.id }} .bulk-order__card-price {
+    font-size: 14px;
+    font-weight: 500;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px;
+  }
+
+  #shopify-section-{{ section.id }} .bulk-order__card-price s {
+    opacity: 0.55;
+    font-weight: 400;
+  }
+
+  #shopify-section-{{ section.id }} .bulk-order__card-perbar {
+    font-size: 11px;
+    font-weight: 400;
+    opacity: 0.6;
+    white-space: nowrap;
+  }
+
+  #shopify-section-{{ section.id }} .bulk-order__card-perbar::before {
+    content: "– ";
+    opacity: 0.7;
+  }
+
+  #shopify-section-{{ section.id }} .bulk-order__card-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 6px;
+    align-items: stretch;
+  }
+
+  #shopify-section-{{ section.id }} .bulk-order__qty {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid rgb(var(--text-primary) / 0.18);
+    border-radius: var(--button-border-radius, 4px);
+    overflow: hidden;
+    background: transparent;
+    flex-shrink: 0;
+  }
+
+  #shopify-section-{{ section.id }} .bulk-order__qty-btn {
+    width: 32px;
+    height: 38px;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+  }
+
+  #shopify-section-{{ section.id }} .bulk-order__qty-btn:hover {
+    background: rgb(var(--text-primary) / 0.08);
+  }
+
+  #shopify-section-{{ section.id }} .bulk-order__qty-input {
+    width: 40px;
+    height: 38px;
+    text-align: center;
+    border: 0;
+    border-left: 1px solid rgb(var(--text-primary) / 0.18);
+    border-right: 1px solid rgb(var(--text-primary) / 0.18);
+    background: transparent;
+    color: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 0;
+    -moz-appearance: textfield;
+  }
+
+  #shopify-section-{{ section.id }} .bulk-order__qty-input::-webkit-outer-spin-button,
+  #shopify-section-{{ section.id }} .bulk-order__qty-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  #shopify-section-{{ section.id }} .bulk-order__add-btn,
+  #shopify-section-{{ section.id }} .bulk-order__bulk-add-btn {
+    flex: 1;
+    min-height: 38px;
+    padding: 6px 14px;
+    border: 0;
+    border-radius: var(--button-border-radius, 4px);
+    background: rgb(var(--button-background-primary, var(--accent)));
+    color: rgb(var(--button-text-primary, 255 255 255));
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: opacity 0.15s ease, transform 0.05s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    white-space: nowrap;
+    line-height: 1.2;
+  }
+
+  #shopify-section-{{ section.id }} .bulk-order__add-btn:hover,
+  #shopify-section-{{ section.id }} .bulk-order__bulk-add-btn:hover {
+    opacity: 0.9;
+  }
+
+  #shopify-section-{{ section.id }} .bulk-order__add-btn:active,
+  #shopify-section-{{ section.id }} .bulk-order__bulk-add-btn:active {
+    transform: scale(0.98);
+  }
+
+  #shopify-section-{{ section.id }} .bulk-order__add-btn[disabled],
+  #shopify-section-{{ section.id }} .bulk-order__bulk-add-btn[disabled] {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  #shopify-section-{{ section.id }} .bulk-order__sidebar {
+    position: sticky;
+    top: 96px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    background: rgb(var(--product-card-background, var(--background-primary)));
+    border: var(--bulk-border);
+    border-radius: var(--bulk-card-radius);
+    padding: 18px;
+    max-height: calc(100vh - 120px);
+  }
+
+  #shopify-section-{{ section.id }} .bulk-order__sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgb(var(--text-primary) / 0.12);
+  }
+
+  #shopify-section-{{ section.id }} .bulk-order__sidebar-title {
+    font-size: 16px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin: 0;
+  }
+
+  #shopify-section-{{ section.id }} .bulk-order__sidebar-count {
+    font-size: 13px;
+    opacity: 0.7;
+  }
+
+  #shopify-section-{{ section.id }} .bulk-order__sidebar-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    overflow-y: auto;
+    flex: 1;
+    min-height: 80px;
+    max-height: 50vh;
+  }
+
+  #shopify-section-{{ section.id }} .bulk-order__sidebar-empty {
+    text-align: center;
+    padding: 24px 8px;
+    font-size: 13px;
+    opacity: 0.7;
+  }
+
+  #shopify-section-{{ section.id }} .bulk-order__sidebar-item {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr) auto;
+    gap: 10px;
+    align-items: center;
+    padding: 8px;
+    border: 1px solid rgb(var(--text-primary) / 0.1);
+    border-radius: 6px;
+  }
+
+  #shopify-section-{{ section.id }} .bulk-order__sidebar-image {
+    width: 56px;
+    height: 56px;
+    object-fit: cover;
+    border-radius: 4px;
+    background: rgb(var(--text-primary) / 0.04);
+  }
+
+  #shopify-section-{{ section.id }} .bulk-order__sidebar-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  #shopify-section-{{ section.id }} .bulk-order__sidebar-name {
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.3;
+    text-decoration: none;
+    color: inherit;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  #shopify-section-{{ section.id }} .bulk-order__sidebar-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+  }
+
+  #shopify-section-{{ section.id }} .bulk-order__sidebar-price {
+    font-weight: 500;
+  }
+
+  #shopify-section-{{ section.id }} .bulk-order__sidebar-qty {
+    opacity: 0.75;
+  }
+
+  #shopify-section-{{ section.id }} .bulk-order__remove-btn {
+    width: 30px;
+    height: 30px;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.6;
+    transition: opacity 0.15s ease, background 0.15s ease;
+  }
+
+  #shopify-section-{{ section.id }} .bulk-order__remove-btn:hover {
+    opacity: 1;
+    background: rgb(var(--text-primary) / 0.08);
+  }
+
+  #shopify-section-{{ section.id }} .bulk-order__remove-btn svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  #shopify-section-{{ section.id }} .bulk-order__sidebar-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 12px;
+    border-top: 1px solid rgb(var(--text-primary) / 0.12);
+  }
+
+  #shopify-section-{{ section.id }} .bulk-order__total {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  #shopify-section-{{ section.id }} .bulk-order__feedback {
+    font-size: 12px;
+    min-height: 16px;
+    opacity: 0.8;
+  }
+
+  #shopify-section-{{ section.id }} .bulk-order__feedback--error {
+    color: rgb(var(--on-sale-text, 220 53 69));
+  }
+
+  /* Tablet */
+  @media screen and (max-width: 1100px) {
+    #shopify-section-{{ section.id }} .bulk-order__layout {
+      grid-template-columns: minmax(0, 1fr) 300px;
+    }
+    #shopify-section-{{ section.id }} .bulk-order {
+      --bulk-grid-columns: 2;
+      --bulk-gap: var(--spacing-4, 16px);
+    }
+  }
+
+  /* Mobile */
+  @media screen and (max-width: 749px) {
+    #shopify-section-{{ section.id }} .bulk-order__layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    #shopify-section-{{ section.id }} .bulk-order {
+      --bulk-grid-columns: 2;
+    }
+    #shopify-section-{{ section.id }} .bulk-order__sidebar {
+      position: static;
+      max-height: none;
+      order: 2;
+    }
+    #shopify-section-{{ section.id }} .bulk-order__sidebar-list {
+      max-height: 360px;
+    }
+    #shopify-section-{{ section.id }} .bulk-order__card-actions {
+      flex-wrap: wrap;
+    }
+    #shopify-section-{{ section.id }} .bulk-order__add-btn {
+      flex-basis: 100%;
+    }
+  }
+
+  @media screen and (max-width: 480px) {
+    #shopify-section-{{ section.id }} .bulk-order {
+      --bulk-grid-columns: 1;
+    }
+  }
+</style>
+
+<div
+  {% if section.settings.anchor_id != blank %}id="{{ section.settings.anchor_id | handle }}"{% endif %}
+  {% render 'section-properties' %}
+>
+  <div class="section-stack">
+    {%- render 'section-header',
+      subheading: subheading,
+      heading: heading,
+      heading_tag: section.settings.heading_tag,
+      heading_color: section.settings.heading_color,
+      heading_gradient: section.settings.heading_gradient,
+      content: content
+    -%}
+
+    <bulk-order
+      class="bulk-order"
+      data-section-id="{{ section.id }}"
+      data-moneyformat="{{ shop.money_format | escape }}"
+    >
+      <div class="bulk-order__layout">
+        <div class="bulk-order__grid" role="list">
+          {%- if collection != blank and collection.products.size > 0 -%}
+            {%- for product in collection.products limit: products_count -%}
+              {%- assign variant = product.selected_or_first_available_variant -%}
+              <article
+                class="bulk-order__card"
+                role="listitem"
+                data-product-id="{{ product.id }}"
+                data-variant-id="{{ variant.id }}"
+                data-product-title="{{ product.title | escape }}"
+                data-product-url="{{ product.url }}"
+                data-product-image="{{ product.featured_media | image_url: width: 200 }}"
+                data-price="{{ variant.price }}"
+                data-available="{{ variant.available }}"
+              >
+                {%- if product.featured_media -%}
+                  <a href="{{ product.url }}" class="bulk-order__card-media">
+                    {{
+                      product.featured_media
+                      | image_url: width: 600
+                      | image_tag:
+                        loading: 'lazy',
+                        widths: '200,300,400,500,600,800',
+                        sizes: '(max-width: 749px) 50vw, (max-width: 1100px) 30vw, 25vw',
+                        alt: product.featured_media.alt | default: product.title
+                    }}
+                  </a>
+                {%- endif -%}
+
+                <div class="bulk-order__card-body">
+                  <a href="{{ product.url }}" class="bulk-order__card-title">{{ product.title }}</a>
+
+                  {%- if customer.b2b? and case_note != blank -%}
+                    <span class="bulk-order__card-case">{{ case_note }}</span>
+                  {%- endif -%}
+
+                  <div class="bulk-order__card-price">
+                    {%- if variant.compare_at_price > variant.price -%}
+                      <span data-unit-price="{{ variant.price }}">{{ variant.price | money }}</span>
+                      <s data-unit-price="{{ variant.compare_at_price }}">{{ variant.compare_at_price | money }}</s>
+                    {%- else -%}
+                      <span data-unit-price="{{ variant.price }}">{{ variant.price | money }}</span>
+                    {%- endif -%}
+                    {%- if customer.b2b? -%}
+                      {%- assign per_bar_price = variant.price | times: 1.0 | divided_by: 12 | round -%}
+                      <span class="bulk-order__card-perbar">{{ per_bar_price | money }} / bar</span>
+                    {%- endif -%}
+                  </div>
+
+                  <div class="bulk-order__card-actions">
+                    <div class="bulk-order__qty" data-qty-control>
+                      <button type="button" class="bulk-order__qty-btn" data-qty-decrement aria-label="Decrease quantity">&minus;</button>
+                      <input
+                        type="number"
+                        class="bulk-order__qty-input"
+                        data-qty-input
+                        value="1"
+                        min="1"
+                        step="1"
+                        inputmode="numeric"
+                        aria-label="Quantity"
+                      >
+                      <button type="button" class="bulk-order__qty-btn" data-qty-increment aria-label="Increase quantity">+</button>
+                    </div>
+                    <button
+                      type="button"
+                      class="bulk-order__add-btn"
+                      data-bulk-add
+                      {% unless variant.available %}disabled{% endunless %}
+                    >
+                      {%- if variant.available -%}{{ add_label }}{%- else -%}Sold out{%- endif -%}
+                    </button>
+                  </div>
+                </div>
+              </article>
+            {%- endfor -%}
+          {%- else -%}
+            <p class="bulk-order__sidebar-empty" style="grid-column: 1 / -1;">
+              {%- if collection == blank -%}
+                Select a collection in the theme editor to populate this section.
+              {%- else -%}
+                No products found in this collection.
+              {%- endif -%}
+            </p>
+          {%- endif -%}
+        </div>
+
+        <aside class="bulk-order__sidebar" aria-label="Bulk order list">
+          <div class="bulk-order__sidebar-header">
+            <h3 class="bulk-order__sidebar-title">{{ sidebar_title }}</h3>
+            <span class="bulk-order__sidebar-count" data-bulk-count>0 items</span>
+          </div>
+
+          <ul class="bulk-order__sidebar-list" data-bulk-list>
+            <li class="bulk-order__sidebar-empty" data-bulk-empty>{{ empty_text }}</li>
+          </ul>
+
+          <div class="bulk-order__sidebar-footer">
+            <div class="bulk-order__total">
+              <span>Total</span>
+              <span data-bulk-total>{{ 0 | money }}</span>
+            </div>
+            <p class="bulk-order__feedback" data-bulk-feedback aria-live="polite"></p>
+            <button type="button" class="bulk-order__bulk-add-btn" data-bulk-add-all disabled>
+              {{ bulk_add_label }}
+            </button>
+          </div>
+        </aside>
+      </div>
+    </bulk-order>
+  </div>
+</div>
+
+<script>
+  (function () {
+    if (window.customElements.get('bulk-order')) return;
+
+    class BulkOrder extends HTMLElement {
+      constructor() {
+        super();
+        this.items = new Map();
+        this.moneyFormat = this.dataset.moneyformat || '${{amount}}';
+      }
+
+      connectedCallback() {
+        this.listEl = this.querySelector('[data-bulk-list]');
+        this.emptyEl = this.querySelector('[data-bulk-empty]');
+        this.countEl = this.querySelector('[data-bulk-count]');
+        this.totalEl = this.querySelector('[data-bulk-total]');
+        this.feedbackEl = this.querySelector('[data-bulk-feedback]');
+        this.bulkAddBtn = this.querySelector('[data-bulk-add-all]');
+
+        this.bindGrid();
+        this.bindSidebarDelegation();
+        this.bindBulkAdd();
+      }
+
+      bindGrid() {
+        this.querySelectorAll('.bulk-order__card').forEach((card) => {
+          const qtyInput = card.querySelector('[data-qty-input]');
+          const dec = card.querySelector('[data-qty-decrement]');
+          const inc = card.querySelector('[data-qty-increment]');
+          const addBtn = card.querySelector('[data-bulk-add]');
+
+          if (dec) dec.addEventListener('click', () => { this.adjustQty(qtyInput, -1); this.updateCardPrice(card); });
+          if (inc) inc.addEventListener('click', () => { this.adjustQty(qtyInput, 1); this.updateCardPrice(card); });
+          if (qtyInput) {
+            qtyInput.addEventListener('input', () => this.updateCardPrice(card));
+            qtyInput.addEventListener('change', () => { this.normalizeQty(qtyInput); this.updateCardPrice(card); });
+            qtyInput.addEventListener('blur', () => { this.normalizeQty(qtyInput); this.updateCardPrice(card); });
+          }
+          if (addBtn) {
+            addBtn.addEventListener('click', () => {
+              const qty = parseInt(qtyInput.value, 10) || 1;
+              this.addToBulkList(card, qty);
+            });
+          }
+        });
+      }
+
+      bindSidebarDelegation() {
+        this.listEl.addEventListener('click', (event) => {
+          const removeBtn = event.target.closest('[data-bulk-remove]');
+          if (removeBtn) {
+            const variantId = removeBtn.dataset.bulkRemove;
+            this.removeItem(variantId);
+            return;
+          }
+          const incBtn = event.target.closest('[data-sidebar-increment]');
+          if (incBtn) {
+            this.changeItemQty(incBtn.dataset.sidebarIncrement, 1);
+            return;
+          }
+          const decBtn = event.target.closest('[data-sidebar-decrement]');
+          if (decBtn) {
+            this.changeItemQty(decBtn.dataset.sidebarDecrement, -1);
+          }
+        });
+
+        this.listEl.addEventListener('change', (event) => {
+          const input = event.target.closest('[data-sidebar-qty]');
+          if (!input) return;
+          const variantId = input.dataset.sidebarQty;
+          const value = Math.max(1, parseInt(input.value, 10) || 1);
+          input.value = value;
+          const item = this.items.get(variantId);
+          if (item) {
+            item.quantity = value;
+            this.render();
+          }
+        });
+      }
+
+      bindBulkAdd() {
+        this.bulkAddBtn.addEventListener('click', () => this.submitBulk());
+      }
+
+      adjustQty(input, delta) {
+        const current = parseInt(input.value, 10) || 1;
+        const next = Math.max(1, current + delta);
+        input.value = next;
+      }
+
+      normalizeQty(input) {
+        const v = parseInt(input.value, 10);
+        input.value = isNaN(v) || v < 1 ? 1 : v;
+      }
+
+      updateCardPrice(card) {
+        const qtyInput = card.querySelector('[data-qty-input]');
+        const qty = Math.max(1, parseInt(qtyInput.value, 10) || 1);
+        card.querySelectorAll('[data-unit-price]').forEach((el) => {
+          const unit = parseInt(el.dataset.unitPrice, 10) || 0;
+          el.textContent = this.formatMoney(unit * qty);
+        });
+      }
+
+      addToBulkList(card, quantity) {
+        const variantId = card.dataset.variantId;
+        if (!variantId) return;
+        if (card.dataset.available !== 'true') return;
+
+        const existing = this.items.get(variantId);
+        if (existing) {
+          existing.quantity += quantity;
+        } else {
+          this.items.set(variantId, {
+            id: variantId,
+            title: card.dataset.productTitle,
+            url: card.dataset.productUrl,
+            image: card.dataset.productImage,
+            price: parseInt(card.dataset.price, 10) || 0,
+            quantity: quantity,
+          });
+        }
+        this.setFeedback('');
+        this.render();
+      }
+
+      changeItemQty(variantId, delta) {
+        const item = this.items.get(variantId);
+        if (!item) return;
+        item.quantity = Math.max(1, item.quantity + delta);
+        this.render();
+      }
+
+      removeItem(variantId) {
+        this.items.delete(variantId);
+        this.render();
+      }
+
+      formatMoney(cents) {
+        const value = (cents / 100).toFixed(2);
+        const formatted = this.moneyFormat.replace(/\{\{\s*amount[^}]*\}\}/g, value);
+        return formatted || '$' + value;
+      }
+
+      render() {
+        const count = Array.from(this.items.values()).reduce((s, i) => s + i.quantity, 0);
+        const total = Array.from(this.items.values()).reduce((s, i) => s + i.price * i.quantity, 0);
+
+        this.countEl.textContent = count === 1 ? '1 item' : count + ' items';
+        this.totalEl.textContent = this.formatMoney(total);
+        this.bulkAddBtn.disabled = this.items.size === 0;
+
+        if (this.items.size === 0) {
+          this.listEl.innerHTML = '';
+          const empty = document.createElement('li');
+          empty.className = 'bulk-order__sidebar-empty';
+          empty.dataset.bulkEmpty = '';
+          empty.textContent = this.emptyEl ? this.emptyEl.textContent : 'Your bulk list is empty.';
+          this.listEl.appendChild(empty);
+          this.emptyEl = empty;
+          return;
+        }
+
+        const html = Array.from(this.items.values()).map((item) => `
+          <li class="bulk-order__sidebar-item" data-variant="${item.id}">
+            <img class="bulk-order__sidebar-image" src="${item.image}" alt="" loading="lazy" width="56" height="56">
+            <div class="bulk-order__sidebar-info">
+              <a href="${item.url}" class="bulk-order__sidebar-name">${this.escapeHtml(item.title)}</a>
+              <div class="bulk-order__sidebar-meta">
+                <span class="bulk-order__sidebar-price">${this.formatMoney(item.price * item.quantity)}</span>
+                <span class="bulk-order__qty" data-qty-control>
+                  <button type="button" class="bulk-order__qty-btn" data-sidebar-decrement="${item.id}" aria-label="Decrease quantity">&minus;</button>
+                  <input type="number" class="bulk-order__qty-input" data-sidebar-qty="${item.id}" value="${item.quantity}" min="1" step="1" inputmode="numeric" aria-label="Quantity">
+                  <button type="button" class="bulk-order__qty-btn" data-sidebar-increment="${item.id}" aria-label="Increase quantity">+</button>
+                </span>
+              </div>
+            </div>
+            <button type="button" class="bulk-order__remove-btn" data-bulk-remove="${item.id}" aria-label="Remove">
+              <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 2L12 12M12 2L2 12"/></svg>
+            </button>
+          </li>
+        `).join('');
+
+        this.listEl.innerHTML = html;
+      }
+
+      escapeHtml(str) {
+        const div = document.createElement('div');
+        div.textContent = str || '';
+        return div.innerHTML;
+      }
+
+      setFeedback(msg, isError) {
+        this.feedbackEl.textContent = msg || '';
+        this.feedbackEl.classList.toggle('bulk-order__feedback--error', !!isError);
+      }
+
+      async submitBulk() {
+        if (this.items.size === 0) return;
+        const items = Array.from(this.items.values()).map((i) => ({ id: parseInt(i.id, 10), quantity: i.quantity }));
+        const original = this.bulkAddBtn.textContent;
+        this.bulkAddBtn.disabled = true;
+        this.bulkAddBtn.textContent = 'Redirecting to checkout...';
+        this.setFeedback('');
+        try {
+          const res = await fetch(`${window.Shopify && window.Shopify.routes ? window.Shopify.routes.root : '/'}cart/add.js`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify({ items }),
+          });
+          if (!res.ok) {
+            const err = await res.json().catch(() => ({}));
+            throw new Error(err.description || err.message || 'Could not add items to cart.');
+          }
+          // Direct checkout: send the customer straight to the checkout page.
+          window.location.href = `${window.Shopify && window.Shopify.routes ? window.Shopify.routes.root : '/'}checkout`;
+        } catch (e) {
+          this.setFeedback(e.message || 'Something went wrong.', true);
+          this.bulkAddBtn.textContent = original;
+          this.bulkAddBtn.disabled = this.items.size === 0;
+        }
+      }
+    }
+
+    window.customElements.define('bulk-order', BulkOrder);
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Bulk order",
+  "class": "shopify-section--bulk-order",
+  "tag": "section",
+  "disabled_on": {
+    "templates": ["password"],
+    "groups": ["header", "custom.overlay"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Anchor"
+    },
+    {
+      "type": "text",
+      "id": "anchor_id",
+      "label": "Anchor ID",
+      "info": "Add a unique ID (e.g. bulk-order) to scroll to this section."
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection",
+      "info": "Products from this collection will appear in the grid."
+    },
+    {
+      "type": "range",
+      "id": "products_count",
+      "min": 3,
+      "max": 50,
+      "step": 1,
+      "label": "Maximum products to show",
+      "default": 12
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full width",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Bulk order"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "Heading tag",
+      "options": [
+        { "value": "h1", "label": "H1" },
+        { "value": "h2", "label": "H2" },
+        { "value": "h3", "label": "H3" },
+        { "value": "h4", "label": "H4" }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "richtext",
+      "id": "content",
+      "label": "Content"
+    },
+    {
+      "type": "header",
+      "content": "Labels"
+    },
+    {
+      "type": "text",
+      "id": "sidebar_title",
+      "label": "Sidebar title",
+      "default": "Bulk list"
+    },
+    {
+      "type": "text",
+      "id": "empty_text",
+      "label": "Empty sidebar message",
+      "default": "Your bulk list is empty. Add products from the grid."
+    },
+    {
+      "type": "text",
+      "id": "case_note",
+      "label": "Card case note",
+      "info": "Small text shown under each product title (e.g. case contents).",
+      "default": "1 case = 12 bars"
+    },
+    {
+      "type": "text",
+      "id": "add_label",
+      "label": "Card add button label",
+      "default": "Add"
+    },
+    {
+      "type": "text",
+      "id": "bulk_add_label",
+      "label": "Checkout button label",
+      "default": "Checkout"
+    },
+    {
+      "type": "header",
+      "content": "Colors",
+      "info": "Inherits from theme defaults when left blank."
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background"
+    },
+    {
+      "type": "color_background",
+      "id": "background_gradient",
+      "label": "Background gradient"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color"
+    },
+    {
+      "type": "color_background",
+      "id": "heading_gradient",
+      "label": "Heading gradient"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Bulk order"
+    }
+  ]
+}
+{% endschema %}
